@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | DND Studio</title>
+    <meta name="description" content="Learn about DND Studio — our journey, values, and the team behind premium digital experiences.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <style>
+        .about-hero {
+            min-height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; padding: 150px 10vw 4rem;
+            position: relative; z-index: 10; background: var(--bg);
+        }
+        .about-hero h1 { max-width: 800px; }
+        .about-body {
+            padding: 0 10vw 6rem; background: var(--bg);
+            position: relative; z-index: 10;
+        }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+            margin-bottom: 6rem;
+        }
+        .about-grid p { max-width: 100%; font-size: 1.15rem; color: #999; line-height: 1.9; }
+
+        /* Values */
+        .values-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+        .values-list li {
+            display: flex; align-items: baseline; gap: 1.5rem;
+            font-size: 1.1rem; color: var(--text-muted);
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .values-list .num {
+            font-family: var(--serif); font-size: 1.5rem; color: var(--gold);
+            min-width: 40px;
+        }
+        .values-list .val-title { color: #fff; font-weight: 500; margin-right: 0.5rem; }
+
+        /* Journey Timeline */
+        .journey-section {
+            padding: 8rem 10vw; background: var(--bg-secondary);
+            position: relative; z-index: 10;
+        }
+        .timeline {
+            position: relative; margin-top: 4rem;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0;
+            width: 1px; height: 100%; background: rgba(201,162,74,0.2);
+        }
+        .timeline-item {
+            position: relative; margin-bottom: 4rem; padding-left: 2rem;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -44px; top: 8px;
+            width: 9px; height: 9px; border-radius: 50%;
+            background: var(--gold); box-shadow: 0 0 15px rgba(201,162,74,0.4);
+        }
+        .timeline-year {
+            font-family: var(--serif); font-size: 2.5rem; color: var(--gold);
+            line-height: 1; margin-bottom: 0.75rem;
+        }
+        .timeline-title {
+            font-size: 1.2rem; font-weight: 500; color: #fff; margin-bottom: 0.5rem;
+        }
+        .timeline-item p { max-width: 500px; }
+
+        /* Team Section */
+        .team-section {
+            padding: 8rem 10vw; background: var(--bg);
+            position: relative; z-index: 10;
+        }
+        .team-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; margin-top: 4rem;
+        }
+        .team-card {
+            position: relative; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.5s var(--ease);
+        }
+        .team-card:hover {
+            border-color: rgba(201,162,74,0.3);
+            transform: translateY(-8px);
+        }
+        .team-avatar {
+            aspect-ratio: 1; background: var(--bg-secondary);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative;
+        }
+        .team-avatar .avatar-letter {
+            font-family: var(--serif); font-size: 4rem; color: rgba(201,162,74,0.15);
+            font-weight: 700; transition: color 0.4s;
+        }
+        .team-card:hover .avatar-letter { color: rgba(201,162,74,0.35); }
+        .team-avatar::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 50%; background: linear-gradient(to top, var(--bg-secondary), transparent);
+        }
+        .team-info {
+            padding: 1.5rem; background: var(--bg-secondary);
+        }
+        .team-info h4 {
+            font-family: var(--serif); font-size: 1.15rem;
+            color: #fff; font-weight: 400; margin-bottom: 0.25rem;
+        }
+        .team-info .team-role {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--gold);
+        }
+        .team-info .team-bio {
+            font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;
+            line-height: 1.6; max-width: 100%;
+        }
+        .team-socials {
+            display: flex; gap: 1rem; margin-top: 1rem;
+        }
+        .team-socials a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.8rem;
+            letter-spacing: 1px; transition: color 0.3s;
+        }
+        .team-socials a:hover { color: var(--gold); }
+
+        @media (max-width: 1024px) {
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-hero { padding: 120px 5vw 3rem; }
+            .about-body { padding: 0 5vw 4rem; }
+            .journey-section { padding: 5rem 5vw; }
+            .team-section { padding: 5rem 5vw; }
+            .team-grid { grid-template-columns: 1fr; max-width: 400px; }
+        }
+        /* Hide the global CTA on the about page */
+        .pre-footer-cta { display: none !important; }
+    </style>
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+</head>
+<body>
+    <script src="components.js"></script>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <span class="label reveal">About Us</span>
+        <div class="gold-line"></div>
+        <h1 class="split-text">We are a studio for digital design and development.</h1>
+    </section>
+
+    <!-- About Body -->
+    <section class="about-body">
+        <div class="about-grid">
+            <div>
+                <p class="reveal">We are DND Studio — a digital agency that builds websites and mobile applications.</p>
+                <p class="reveal reveal-delay-1" style="margin-top: 1.5rem;">We use motion and interactive elements to help tell your brand story. We focus on clean code and reliable technology.</p>
+            </div>
+            <div>
+                <p class="reveal">We work closely with our clients to understand their goals and target audience.</p>
+                <p class="reveal reveal-delay-1" style="margin-top: 1.5rem;">Our process is straightforward and results-driven. We make sure every feature has a purpose.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <span class="label reveal">Our Values</span>
+            <div class="gold-line"></div>
+            <ul class="values-list" style="margin-top: 2rem;">
+                <li class="reveal">
+                    <span class="num">01</span>
+                    <div><span class="val-title">Uncompromising Quality —</span> We don't ship "good enough." Every deliverable meets the highest bar.</div>
+                </li>
+                <li class="reveal reveal-delay-1">
+                    <span class="num">02</span>
+                    <div><span class="val-title">Intentional Design —</span> Every element serves a purpose. Whitespace is design. Restraint is power.</div>
+                </li>
+                <li class="reveal reveal-delay-2">
+                    <span class="num">03</span>
+                    <div><span class="val-title">Cinematic Execution —</span> Motion communicates. We treat every scroll like a scene in a film.</div>
+                </li>
+                <li class="reveal reveal-delay-3">
+                    <span class="num">04</span>
+                    <div><span class="val-title">Client Partnership —</span> We don't work for clients, we work with them. Your vision is the foundation.</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="journey-section">
+        <span class="label reveal">Our Journey</span>
+        <div class="gold-line"></div>
+        <h2 class="split-text" style="max-width: 600px;">From vision to reality.</h2>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-title">The Official Launch</div>
+                <p>DND Studio officially starts its journey as a new startup in the digital design and development space.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-year">2027</div>
+                <div class="timeline-title">Building our Portfolio</div>
+                <p>Our focus for this year is to take on our first set of projects and build a solid foundation of work.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-year">2028</div>
+                <div class="timeline-title">Expansion Goal</div>
+                <p>Planning to grow our team and expand our services as we establish ourselves in the market.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-year">2029</div>
+                <div class="timeline-title">IPO Vision</div>
+                <p>Our long-term target for going public and becoming a major player in the industry.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section class="team-section">
+        <span class="label reveal">Meet the Team</span>
+        <div class="gold-line"></div>
+        <h2 class="split-text" style="max-width: 600px;">The people behind the DND studio.</h2>
+
+        <div class="luxury-team-grid" id="teamCardsContainer">
+            <!-- Dinesh C (Founder 1) -->
+            <div class="luxury-team-card reveal">
+                <div class="card-spotlight"></div>
+                <div class="member-photo-large">
+                    <img src="./assets/dinesh.png?v=2" alt="Dinesh C" onerror="this.src='https://ui-avatars.com/api/?name=Dinesh+C&background=201a0f&color=fff&size=400'">
+                    <div class="photo-fade"></div>
+                </div>
+                <div class="card-content-alt">
+                    <h3 class="member-name-alt">Dinesh C</h3>
+                    <p class="member-role-alt" style="color: #4ade80;">Founder & Creative Director</p>
+                    <div class="role-line" style="background: #4ade80;"></div>
+                    
+                    <div class="hover-details">
+                        <p class="member-desc-alt">Leading vision, design, and innovation.</p>
+                        <a href="https://www.linkedin.com/in/c-dinesh-10947a341/" target="_blank" class="linkedin-link-alt">LinkedIn ↗</a>
+                    </div>
+                    <div class="hover-prompt">Hover to see more <span>→</span></div>
+                </div>
+            </div>
+
+            <!-- Nirmal Kumar N (Founder 2) -->
+            <div class="luxury-team-card reveal reveal-delay-1">
+                <div class="card-spotlight"></div>
+                <div class="member-photo-large">
+                    <img src="./assets/nirmal.png?v=2" alt="Nirmal Kumar N" onerror="this.src='https://ui-avatars.com/api/?name=Nirmal+Kumar&background=201a0f&color=fff&size=400'">
+                    <div class="photo-fade"></div>
+                </div>
+                <div class="card-content-alt">
+                    <h3 class="member-name-alt">Nirmal Kumar N</h3>
+                    <p class="member-role-alt" style="color: #38bdf8;">Co-Founder & Operations Lead</p>
+                    <div class="role-line" style="background: #38bdf8;"></div>
+                    
+                    <div class="hover-details">
+                        <p class="member-desc-alt">Managing execution and business growth.</p>
+                        <a href="https://www.linkedin.com/in/nirmalkumar-n/" target="_blank" class="linkedin-link-alt">LinkedIn ↗</a>
+                    </div>
+                    <div class="hover-prompt">Hover to see more <span>→</span></div>
+                </div>
+            </div>
+
+            <!-- Deepak Rao L (Third) -->
+            <div class="luxury-team-card reveal reveal-delay-2">
+                <div class="card-spotlight"></div>
+                <div class="member-photo-large">
+                    <img src="./assets/deepak.png?v=2" alt="Deepak Rao L" onerror="this.src='https://ui-avatars.com/api/?name=Deepak+Rao&background=201a0f&color=fff&size=400'">
+                    <div class="photo-fade"></div>
+                </div>
+                <div class="card-content-alt">
+                    <h3 class="member-name-alt">Deepak Rao L</h3>
+                    <p class="member-role-alt" style="color: #f97316;">Chief Technology Officer (CTO)</p>
+                    <div class="role-line" style="background: #f97316;"></div>
+                    
+                    <div class="hover-details">
+                        <p class="member-desc-alt">Building scalable and high-performance systems.</p>
+                        <a href="https://www.linkedin.com/in/deepakraoo/" target="_blank" class="linkedin-link-alt">LinkedIn ↗</a>
+                    </div>
+                    <div class="hover-prompt">Hover to see more <span>→</span></div>
+                </div>
+            </div>
+
+            <!-- Gayathri Devi M S (Fourth) -->
+            <div class="luxury-team-card reveal reveal-delay-3">
+                <div class="card-spotlight"></div>
+                <div class="member-photo-large">
+                    <img src="./assets/gayathri.png?v=2" alt="Gayathri Devi M S" onerror="this.src='https://ui-avatars.com/api/?name=Gayathri+Devi&background=201a0f&color=fff&size=400'">
+                    <div class="photo-fade"></div>
+                </div>
+                <div class="card-content-alt">
+                    <h3 class="member-name-alt">Gayathri Devi M S</h3>
+                    <p class="member-role-alt" style="color: #c9a24a;">Digital Marketing Specialist</p>
+                    <div class="role-line" style="background: #c9a24a;"></div>
+                    
+                    <div class="hover-details">
+                        <p class="member-desc-alt">Driving brand growth and online presence.</p>
+                        <a href="https://www.linkedin.com/in/gayathri-devi-m-s-870520364/" target="_blank" class="linkedin-link-alt">LinkedIn ↗</a>
+                    </div>
+                    <div class="hover-prompt">Hover to see more <span>→</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.luxury-team-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const spotlight = card.querySelector('.card-spotlight');
+                    if (spotlight) {
+                        spotlight.style.left = x + 'px';
+                        spotlight.style.top = y + 'px';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

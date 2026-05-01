@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | DND Studio</title>
+    <meta name="description" content="Privacy Policy for DND Studio.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <style>
+        .privacy-hero {
+            min-height: 50vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 150px 5vw 4rem;
+            background: var(--bg); position: relative; z-index: 10;
+        }
+        .privacy-hero .gold-line { margin: 0 auto 2rem; }
+        .privacy-hero p {
+            max-width: 550px; margin: 1.5rem auto 0;
+            color: var(--text-muted); font-size: 1rem; line-height: 1.7;
+        }
+        .last-updated {
+            color: var(--gold); font-size: 0.75rem; letter-spacing: 3px;
+            text-transform: uppercase; margin-top: 2rem; display: inline-block;
+            padding: 0.5rem 1.5rem; border: 1px solid rgba(201,162,74,0.2);
+            border-radius: 999px;
+        }
+
+        .privacy-body {
+            padding: 2rem 5vw 8rem;
+            background: var(--bg); position: relative; z-index: 10;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .policy-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 32px; padding: 3rem;
+            max-width: 800px; width: 100%;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            transition: all 0.5s var(--ease);
+        }
+        .policy-card:hover {
+            border-color: rgba(201,162,74,0.15);
+            background: rgba(255,255,255,0.04);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .policy-card h2 {
+            font-family: var(--serif); font-size: 1.6rem; color: #fff;
+            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;
+        }
+        .policy-card h2 .section-num {
+            font-size: 0.7rem; color: var(--gold); letter-spacing: 3px;
+            text-transform: uppercase; font-family: var(--sans);
+            background: rgba(201,162,74,0.08); border: 1px solid rgba(201,162,74,0.15);
+            padding: 0.4rem 0.8rem; border-radius: 999px; font-weight: 600;
+        }
+        .policy-card h3 {
+            font-size: 1.1rem; color: var(--gold); margin: 2rem 0 0.75rem;
+            font-family: var(--sans); font-weight: 500;
+        }
+        .policy-card p {
+            font-size: 0.95rem; color: #999; line-height: 1.8; margin-bottom: 1rem;
+            max-width: 100%;
+        }
+        .policy-card ul {
+            padding-left: 1.5rem; margin-bottom: 1rem;
+        }
+        .policy-card li {
+            font-size: 0.95rem; color: #999; line-height: 1.8; margin-bottom: 0.5rem;
+        }
+        .policy-card li strong { color: #ccc; }
+        .policy-card em { color: #777; }
+
+        .contact-highlight {
+            text-align: center; padding: 3rem;
+            background: rgba(201,162,74,0.04);
+            border: 1px solid rgba(201,162,74,0.12);
+            border-radius: 32px; max-width: 800px; width: 100%;
+        }
+        .contact-highlight h2 {
+            font-family: var(--serif); font-size: 1.6rem; color: #fff;
+            margin-bottom: 1rem; justify-content: center;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .contact-highlight p { color: #999; font-size: 0.95rem; line-height: 1.8; max-width: 100%; }
+        .contact-highlight strong { color: var(--gold); }
+        .contact-highlight .btn { margin-top: 2rem; }
+
+        @media (max-width: 768px) {
+            .privacy-hero { padding: 120px 5vw 3rem; }
+            .policy-card { padding: 2rem; border-radius: 24px; }
+            .contact-highlight { padding: 2rem; border-radius: 24px; }
+        }
+    </style>
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+</head>
+<body>
+    <script src="components.js"></script>
+
+    <!-- Hero -->
+    <section class="privacy-hero">
+        <span class="label reveal">Legal</span>
+        <div class="gold-line"></div>
+        <h1 class="split-text">Privacy Policy</h1>
+        <p class="reveal">How DND Studio collects, uses, and protects your data.</p>
+        <span class="last-updated reveal reveal-delay-1">Last Updated: April 30, 2026</span>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="privacy-body">
+
+        <!-- 1. Introduction -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">01</span> Introduction</h2>
+            <p>Welcome to DND Studio ("we", "our", "us"). We provide an online digital platform that allows users to connect with experts, access services, book offerings, make payments, collaborate, and manage tasks digitally.</p>
+            <p>This Privacy Policy explains how we collect, use, store, protect, and disclose information when you interact with DND Studio's website, mobile apps, APIs, and services ("Services").</p>
+            <p>By accessing or using DND Studio, you agree to the practices described in this Privacy Policy.</p>
+        </div>
+
+        <!-- 2. Information We Collect -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">02</span> Information We Collect</h2>
+
+            <h3>2.1 Personal Information</h3>
+            <ul>
+                <li>Name, email address, phone number</li>
+                <li>User profile information from login providers</li>
+                <li>Authentication details (Google, email, password)</li>
+                <li>Date of birth, address (if required for services)</li>
+            </ul>
+
+            <h3>2.2 Account Login Information</h3>
+            <p>When signing in through Google OAuth or other methods:</p>
+            <ul>
+                <li>Name, email, profile image, and public information permitted by Google</li>
+                <li>Account identifiers and authentication tokens</li>
+            </ul>
+            <p><em>Note: We do NOT store passwords for Google login.</em></p>
+
+            <h3>2.3 Usage Data</h3>
+            <ul>
+                <li>IP address, device info, browser type</li>
+                <li>Clickstream, session time, pages visited</li>
+                <li>Service usage patterns, performance logs</li>
+            </ul>
+
+            <h3>2.4 Cookies & Tracking</h3>
+            <p>We use cookies and analytical tools to:</p>
+            <ul>
+                <li>Improve user experience</li>
+                <li>Enable login sessions</li>
+                <li>Monitor performance and security</li>
+            </ul>
+            <p><em>Note: You may disable cookies via browser settings, but some features may not work.</em></p>
+
+            <h3>2.5 Payment Information (If Provided)</h3>
+            <p>Billing details, transaction IDs.</p>
+            <p><em>Note: We do not store card details. Payments are handled securely via third-party gateways (e.g. Razorpay/Stripe/UPI).</em></p>
+        </div>
+
+        <!-- 3. How We Use Your Data -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">03</span> How We Use Your Data</h2>
+            <p>We use collected information to:</p>
+            <ul>
+                <li>Create and manage user accounts</li>
+                <li>Enable secure authentication & authorization</li>
+                <li>Provide expert services, bookings & communication</li>
+                <li>Improve UI/UX and personalize experience</li>
+                <li>Detect and prevent fraud/security breaches</li>
+                <li>Send essential notifications, updates & transactional emails</li>
+                <li>Improve features using analytics</li>
+            </ul>
+            <p><em>Note: We do NOT sell personal data to third parties.</em></p>
+        </div>
+
+        <!-- 4. Sharing of Data -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">04</span> Sharing of Data</h2>
+            <p>We may share data only under the following circumstances:</p>
+            <ul>
+                <li><strong>Service Providers:</strong> payment gateways, analytics, cloud hosting</li>
+                <li><strong>Legal Compliance:</strong> if required by law, order, or investigation</li>
+                <li><strong>Business Operations:</strong> mergers, acquisition transfers (with notice)</li>
+            </ul>
+            <p><em>Note: No personal data is shared without cause.</em></p>
+        </div>
+
+        <!-- 5. Data Storage & Security -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">05</span> Data Storage & Security</h2>
+            <ul>
+                <li>Data is stored securely on protected servers</li>
+                <li>Industry-standard encryption & access controls are used</li>
+                <li>We take reasonable measures against unauthorized access</li>
+            </ul>
+            <p><em>Note: However, no transmission method is 100% secure. Users assume risk when using internet services.</em></p>
+        </div>
+
+        <!-- 6. Account Deletion -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">06</span> Account Deletion</h2>
+            <p>Users may request account deletion anytime by emailing:</p>
+            <p>📧 <strong>dnd.studio.in@gmail.com</strong></p>
+            <ul>
+                <li>User data is removed or anonymized from active systems</li>
+                <li>Some data may remain for legal/transaction compliance</li>
+            </ul>
+        </div>
+
+        <!-- 7-9 Combined -->
+        <div class="policy-card reveal">
+            <h2><span class="section-num">07</span> Children's Privacy</h2>
+            <p>DND Studio is not intended for users under 13. We do not knowingly store data of minors.</p>
+
+            <h2 style="margin-top: 2.5rem;"><span class="section-num">08</span> International Transfers</h2>
+            <p>Currently operating in India, but may expand globally. Data may be processed in other regions in the future as infrastructure scales.</p>
+
+            <h2 style="margin-top: 2.5rem;"><span class="section-num">09</span> Third-Party Services</h2>
+            <p>DND Studio may link to external websites or APIs. We are not responsible for privacy practices of third-party providers.</p>
+
+            <h2 style="margin-top: 2.5rem;"><span class="section-num">10</span> Changes to Privacy Policy</h2>
+            <p>We may update this Privacy Policy. Updates will be posted on this page with revision date.</p>
+        </div>
+
+        <!-- 11. Contact -->
+        <div class="contact-highlight reveal">
+            <h2><span class="section-num">11</span> Contact Us</h2>
+            <p>For questions or requests:</p>
+            <p>📧 <strong>dnd.studio.in@gmail.com</strong></p>
+            <p>📞 <strong>+91 9597574989 | +91 6374160068 | +91 9342626096</strong></p>
+            <p style="margin-top: 1rem;">Have questions about our privacy practices?</p>
+            <a href="contact.html" class="btn">Contact Support <span class="arrow">→</span></a>
+        </div>
+
+    </section>
+
+</body>
+</html>

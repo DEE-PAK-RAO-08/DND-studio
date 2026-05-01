@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DND Studio — Premium Digital Experiences</title>
+    <meta name="description" content="DND Studio crafts luxury digital products. We design, connect, and develop cinematic web experiences.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- Three.js & Beams -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="Beams.js"></script>
+</head>
+<body>
+    <div id="beams-bg"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            new BeamsBackground('beams-bg', {
+                beamWidth: 3,
+                beamHeight: 30,
+                beamNumber: 20,
+                lightColor: '#f4c305',
+                speed: 2,
+                noiseIntensity: 1.75,
+                scale: 0.2,
+                rotation: 30
+            });
+        });
+    </script>
+    <!-- Intro Sequence -->
+    <div id="intro-overlay">
+        <canvas id="logo-canvas"></canvas>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <script src="components.js"></script>
+
+    <main style="position: relative; z-index: 10;">
+        <!-- Hero -->
+        <section class="hero-section" id="hero">
+            <span class="label reveal">Premium Digital Studio</span>
+            <h1 class="split-text" style="margin: 1.5rem 0;">Design. Connect. Develop.</h1>
+            <p class="reveal reveal-delay-1">We build digital products and websites for brands and businesses. Focused on clear design and solid development.</p>
+            <div class="reveal reveal-delay-2">
+                <div class="btn-magnetic">
+                    <a href="contact.html" class="btn">Start Your Project <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item reveal">
+                <div class="stat-number"><span class="counter" data-target="20" data-suffix="+">0</span></div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-number"><span class="counter" data-target="5" data-suffix="">0</span></div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-number"><span class="counter" data-target="100" data-suffix="%">0</span></div>
+                <div class="stat-label">Satisfaction Rate</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-number"><span class="counter" data-target="1" data-suffix="+">0</span></div>
+                <div class="stat-label">Year Experience</div>
+            </div>
+        </div>
+
+
+        <!-- Tech Stack -->
+        <section class="tech-section" id="tech">
+            <div style="text-align:center;">
+                <span class="label reveal">Technology</span>
+                <h2 class="split-text" style="display:inline-block;">Our Tech Stack</h2>
+            </div>
+            <div class="tech-grid">
+                <span class="tech-badge reveal">React</span>
+                <span class="tech-badge reveal">Next.js</span>
+                <span class="tech-badge reveal">TypeScript</span>
+                <span class="tech-badge reveal">Node.js</span>
+                <span class="tech-badge reveal">Flutter</span>
+                <span class="tech-badge reveal">Swift</span>
+                <span class="tech-badge reveal">Kotlin</span>
+                <span class="tech-badge reveal">GSAP</span>
+                <span class="tech-badge reveal">Three.js</span>
+                <span class="tech-badge reveal">WebGL</span>
+                <span class="tech-badge reveal">Firebase</span>
+                <span class="tech-badge reveal">MongoDB</span>
+                <span class="tech-badge reveal">PostgreSQL</span>
+                <span class="tech-badge reveal">Docker</span>
+                <span class="tech-badge reveal">Figma</span>
+            </div>
+        </section>
+
+        <!-- Core Services Section -->
+        <section class="services-section" id="services">
+            <div class="section-header">
+                <h2 class="split-text">Core Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">📱</div>
+                    <span class="service-num">01</span>
+                    <h3>App Development</h3>
+                    <p>Native and cross-platform mobile experiences engineered for performance and delight.</p>
+                </div>
+                
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">💻</div>
+                    <span class="service-num">02</span>
+                    <h3>Web Development</h3>
+                    <p>High-performance web applications built with modern frameworks and robust architectures.</p>
+                </div>
+                
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">✨</div>
+                    <span class="service-num">03</span>
+                    <h3>UI/UX Design</h3>
+                    <p>Intuitive, beautiful interfaces that guide users naturally and elevate your brand.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-icon">🚀</div>
+                    <span class="service-num">04</span>
+                    <h3>Portfolio Sites</h3>
+                    <p>Award-winning personal and agency portfolios that stand out in a crowded digital space.</p>
+                </div>
+                
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">🛒</div>
+                    <span class="service-num">05</span>
+                    <h3>E-Commerce</h3>
+                    <p>Scalable online storefronts optimized for conversion, speed, and seamless checkout.</p>
+                </div>
+                
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">🎯</div>
+                    <span class="service-num">06</span>
+                    <h3>Branding & SEO</h3>
+                    <p>Digital identity creation and technical optimization to dominate search results.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Work / Process -->
+        <section class="process-section" id="process">
+            <div class="section-header">
+                <div>
+                    <span class="label reveal">Our Process</span>
+                    <h2 class="split-text">How We Work</h2>
+                </div>
+                <p class="reveal">A proven methodology refined over successful website and mobile app designs.</p>
+            </div>
+            <div class="process-roadmap">
+                <div class="roadmap-line-horizontal"></div>
+                
+                <div class="roadmap-item reveal">
+                    <div class="roadmap-circle">01</div>
+                    <h4 class="serif">Discovery</h4>
+                    <p>Deep-dive into your brand, audience, goals, and competitive landscape to uncover the real opportunity.</p>
+                </div>
+                
+                <div class="roadmap-item reveal reveal-delay-1">
+                    <div class="roadmap-circle">02</div>
+                    <h4 class="serif">Strategy</h4>
+                    <p>Our team crafts a comprehensive roadmap that aligns with your vision and market positioning.</p>
+                </div>
+                
+                <div class="roadmap-item reveal reveal-delay-2">
+                    <div class="roadmap-circle">03</div>
+                    <h4 class="serif">Design</h4>
+                    <p>We create stunning visuals and intuitive interfaces that connect with your audience emotionally.</p>
+                </div>
+                
+                <div class="roadmap-item reveal reveal-delay-3">
+                    <div class="roadmap-circle">04</div>
+                    <h4 class="serif">Launch</h4>
+                    <p>We deploy with precision, optimize continuously, and measure success through measurable KPIs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Cards -->
+        <section class="preview-section" id="work">
+            <div class="section-header">
+                <div>
+                    <span class="label reveal">What We Do</span>
+                    <h2 class="split-text">Explore Our Craft</h2>
+                </div>
+                <p class="reveal">Click a category to see our work. Scroll on each page to see the project details.</p>
+            </div>
+            <div class="preview-cards">
+                <a href="mobile.html" class="preview-card reveal">
+                    <span class="card-number">01</span>
+                    <span class="card-arrow">↗</span>
+                    <div class="card-image" style="background-image: url('./mobile/ezgif-frame-240.jpg');"></div>
+                    <div class="card-content">
+                        <h3 class="serif">Mobile Experience</h3>
+                        <p>Designed for the palm, crafted for the mind.</p>
+                    </div>
+                </a>
+                <a href="laptop.html" class="preview-card reveal reveal-delay-1">
+                    <span class="card-number">02</span>
+                    <span class="card-arrow">↗</span>
+                    <div class="card-image" style="background-image: url('./laptop/ezgif-frame-240.jpg');"></div>
+                    <div class="card-content">
+                        <h3 class="serif">Laptop & Web</h3>
+                        <p>High performance websites that drive results.</p>
+                    </div>
+                </a>
+                <a href="portfolio.html" class="preview-card reveal reveal-delay-2">
+                    <span class="card-number">03</span>
+                    <span class="card-arrow">↗</span>
+                    <div class="card-image" style="background-image: url('./tablet/ezgif-frame-240.jpg');"></div>
+                    <div class="card-content">
+                        <h3 class="serif">Our Portfolio</h3>
+                        <p>Work that speaks for itself.</p>
+                    </div>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 4rem;" class="reveal">
+                <a href="projects.html" class="btn">View All Projects <span class="arrow">→</span></a>
+            </div>
+        </section>
+
+        <!-- Strategic Roadmap / Vision -->
+        <section class="roadmap-section" id="roadmap">
+            <div style="text-align:center; margin-bottom: 4rem;">
+                <span class="label reveal">The Future</span>
+                <h2 class="split-text">Our Strategic Vision</h2>
+            </div>
+            
+            <div class="roadmap-container">
+                <div class="roadmap-line"></div>
+                
+                <div class="roadmap-step reveal">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <span class="step-phase">Phase 01</span>
+                        <h3>Agency Foundation</h3>
+                        <p>Establishing our core design principles and delivering premium web experiences for select clientele.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-step reveal reveal-delay-1">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <span class="step-phase">Phase 02</span>
+                        <h3>Platform Expansion</h3>
+                        <p>Scaling our infrastructure to support advanced mobile applications and bespoke e-commerce solutions.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-step reveal reveal-delay-2">
+                    <div class="step-dot"></div>
+                    <div class="step-content">
+                        <span class="step-phase">Phase 03</span>
+                        <h3>AI & Interactive Web</h3>
+                        <p>Integrating generative AI tools, Three.js 3D environments, and personalized user experiences.</p>
+                    </div>
+                </div>
+                
+                <div class="roadmap-step reveal reveal-delay-3" style="opacity: 0.5;">
+                    <div class="step-dot pulse"></div>
+                    <div class="step-content">
+                        <span class="step-phase" style="color:var(--text-muted)">Phase 04 (Upcoming)</span>
+                        <h3>Proprietary Ecosystem</h3>
+                        <p>Launching our own suite of digital products and developer tools for the next generation of the web.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section" id="testimonials">
+            <div class="section-header">
+                <span class="label reveal">Client Success</span>
+                <h2 class="split-text">What They Say</h2>
+            </div>
+            
+            <div class="testimonials-grid" style="grid-template-columns: 1fr; max-width: 600px; margin-inline: auto;">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <p class="testimonial-text">DND Studio didn't just build a website; they transformed our digital identity. Their attention to detail and the cinematic quality of the animations blew us away. Worth every penny.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div class="testimonial-author-info">
+                            <h5>Raj Menon</h5>
+                            <span>CEO, TechVenture</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+    </main>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"></circle></svg>
+        ↑
+    </button>
+
+    <script src="intro.js"></script>
+    <script>
+
+        (function() {
+            const c = document.getElementById('particles-canvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            let w, h, particles = [];
+
+            function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedY = -(Math.random() * 0.3 + 0.1);
+                    this.speedX = (Math.random() - 0.5) * 0.2;
+                    this.opacity = Math.random() * 0.3 + 0.05;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) { this.reset(); this.y = h + 10; }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(201, 162, 74, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+    </script>
+</body>
+</html>

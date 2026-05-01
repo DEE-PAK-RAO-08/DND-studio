@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Experience | DND Studio</title>
+    <meta name="description" content="Explore DND Studio's mobile design philosophy through an immersive scroll-driven animation.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+</head>
+<body>
+    <script src="components.js"></script>
+
+    <div class="canvas-container">
+        <canvas id="mobileCanvas"></canvas>
+    </div>
+
+    <div class="scroll-content">
+        <div class="scroll-section left">
+            <div>
+                <span class="label reveal">Mobile Design</span>
+                <div class="gold-line"></div>
+                <h2 class="split-text">Mobile Applications</h2>
+                <p class="reveal reveal-delay-1">We build mobile apps that are easy to use and work well on all devices.</p>
+            </div>
+        </div>
+
+        <div class="scroll-section right">
+            <div>
+                <span class="label reveal">Fluid Motion</span>
+                <div class="gold-line" style="margin-left: auto;"></div>
+                <h2 class="split-text">Motion Is Meaning</h2>
+                <p class="reveal reveal-delay-1">Static is dead. Our interfaces breathe life into your brand through micro-interactions and seamless transitions at 60fps.</p>
+            </div>
+        </div>
+
+        <div class="scroll-section left">
+            <div>
+                <span class="label reveal">Performance</span>
+                <div class="gold-line"></div>
+                <h2 class="split-text">Zero Compromise</h2>
+                <p class="reveal reveal-delay-1">Native-like speed with luxury aesthetics. High performance meets high design — no latency, no jank, pure fluidity.</p>
+            </div>
+        </div>
+
+        <div class="scroll-section right">
+            <div>
+                <span class="label reveal">Craft</span>
+                <div class="gold-line" style="margin-left: auto;"></div>
+                <h2 class="split-text">Every Pixel Considered</h2>
+                <p class="reveal reveal-delay-1">From gesture controls to haptic feedback design, we obsess over the details that transform good apps into unforgettable ones.</p>
+            </div>
+        </div>
+
+        <div class="scroll-section center" style="margin-bottom: 15vh;">
+            <div>
+                <h2 class="split-text">Ready for the future?</h2>
+                <p class="reveal reveal-delay-1" style="margin: 0 auto 2rem;">Let's craft your next digital flagship.</p>
+                <div class="reveal reveal-delay-2">
+                    <a href="contact.html" class="btn">Get in Touch <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dark end-cap: covers the fixed canvas before footer -->
+        <div style="height: 50vh;"></div>
+    </div>
+    <div class="scroll-end-cap"></div>
+
+
+
+    <script src="canvas-scroll.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            new FrameAnimation('mobileCanvas', 'mobile', 240);
+        });
+    </script>
+</body>
+</html>
