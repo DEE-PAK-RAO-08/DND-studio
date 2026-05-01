@@ -16,7 +16,10 @@
   --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*, *::before, *::after { 
+  margin: 0; padding: 0; box-sizing: border-box; 
+  -webkit-tap-highlight-color: transparent;
+}
 
 html { scroll-behavior: auto; }
 
@@ -1443,6 +1446,10 @@ body::after {
   .ai-bubble { width: 50px; height: 50px; }
   .ai-bubble svg { width: 24px; height: 24px; }
 }
+
+/* Hide mobile menu on desktop */
+.mobile-menu { display: none; }
+.hamburger { display: none; }
 
 /* ─── PREMIUM MOBILE RESPONSIVE UI ─── */
 @media (max-width: 1024px) {
